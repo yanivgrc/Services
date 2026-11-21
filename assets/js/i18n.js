@@ -171,6 +171,7 @@
     "cl.fixed":{en:"Fixed",he:"תוקן"},
     "cl.removed":{en:"Removed",he:"הוסר"},
     "cl.privacy":{en:"Privacy",he:"פרטיות"},
+        "cl.v179.c1":{en:"The screensaver on the home page now starts after 26 seconds of idle (was 45).",he:"שומר המסך בדף הבית מופעל עכשיו אחרי 26 שניות ללא פעילות (במקום 45)."},
         "cl.v178.c1":{en:"On the home page, removed the certification line (CISSP \u00b7 CISM \u00b7 ISO 27001 LA \u00b7 DPO); the credentials stay on their own page.",he:"בדף הבית הוסרה שורת ההסמכות (CISSP · CISM · ISO 27001 LA · DPO). ההסמכות נשארות בדף שלהן."},
         "cl.v178.c2":{en:"The screensaver on the digital business card (/yaniv) and on the Credentials page now starts after 18 seconds of idle (was 24).",he:"שומר המסך בכרטיס הביקור הדיגיטלי (/yaniv) ובדף ההסמכות מופעל עכשיו אחרי 18 שניות ללא פעילות (במקום 24)."},
         "cl.v177.c1":{en:"On the home page's screensaver, the GRC\u00b7LABS slide no longer carries Hebrew text: no Hebrew lines, and the rights line reads in English.",he:"בשומר המסך של דף הבית, שקופית GRC·LABS כבר לא מציגה טקסט בעברית: אין שורות בעברית, ושורת הזכויות כתובה באנגלית."},

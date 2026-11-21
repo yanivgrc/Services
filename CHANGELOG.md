@@ -8,6 +8,11 @@ All notable changes to grc-labs.com. Newest first.
 > HTML from loading against stale cached CSS/JS. See BRIEF.md and the
 > grc-changelog skill.
 
+## v1.79 — 2026-11-21
+
+### Changed
+- The screensaver on the home page now starts after 26 seconds of idle (was 45).
+
 ## v1.78 — 2026-11-20
 
 ### Changed

@@ -33,6 +33,7 @@
   const IDLE_MS = 45000,   // live-v1.39.15 (Yaniv 12.11 12:18): 45 s, was 60 s (live's interval)
         HOLD_MS = 4500, IN_MAX = 20000, OUT_MAX = 20000, GROW_MS = 16000, DRAW_MS = 14000, RAIN_MS = 20000;
   const cv = document.getElementById("saver"); if (!cv) return;
+  const IDLE = +cv.dataset.idle || IDLE_MS;   // site-v1.79: a page may set its own idle time (data-idle, ms)
   const NO_WORDS = cv.dataset.words === "off";   // live-v1.42.7: a page that wants the GRC slide without its Hebrew words (grc-labs.com)
   const ctx = cv.getContext("2d");
   const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -1494,7 +1495,7 @@
     raf = requestAnimationFrame(frame);
   }
   function stop() { if (!on) return; on = false; cancelAnimationFrame(raf); cv.classList.remove("on"); cv.hidden = true; }
-  function arm() { clearTimeout(idle); idle = setTimeout(start, IDLE_MS); }
+  function arm() { clearTimeout(idle); idle = setTimeout(start, IDLE); }
   // the press that wakes it is swallowed: it lands on the screensaver, not on the globe or a button under it
   cv.addEventListener("pointerdown", (e) => { e.preventDefault(); e.stopPropagation(); stop(); arm(); });
   for (const ev of ["pointerdown", "pointermove", "keydown", "wheel", "touchstart", "scroll"]) addEventListener(ev, (e) => {
