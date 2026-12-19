@@ -8,6 +8,12 @@ All notable changes to grc-labs.com. Newest first.
 > HTML from loading against stale cached CSS/JS. See BRIEF.md and the
 > grc-changelog skill.
 
+## v1.80 — 2026-12-19
+
+### Fixed
+- The containment mark on the home page now shows as a still image when the browser has no WebGL, instead of leaving an empty space.
+- With reduced motion on, the mark no longer disappears when the window is resized or the fonts finish loading.
+
 ## v1.79 — 2026-11-21
 
 ### Changed

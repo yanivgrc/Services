@@ -11,7 +11,7 @@
   var cvs = document.getElementById('logo');
   if (!cvs) return;
   var gl = cvs.getContext('webgl', { antialias: false, alpha: true }) || cvs.getContext('experimental-webgl');
-  if (!gl) { document.documentElement.classList.add('no-logo-gl'); return; } // CSS falls back to the wordmark
+  if (!gl) { document.documentElement.classList.add('no-logo-gl'); return; } // CSS shows the still image (assets/img/logo-mark.png)
 
   var FRAG =
     '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n' +
@@ -347,12 +347,20 @@
   }
 
   if (reduce) {
-    // one static, anti-aliased frame: a fixed 3/4 pose, no bob/scan, core lit at its mean intensity
-    drawScene({ R: qToMat3(tumbleQ(0.5, 0.42, 0.0)), bobX: 0, bobY: 0, scan: -1.0, coreI: CFG.coreIntensity });
+    // one static, anti-aliased frame: a fixed 3/4 pose, no bob/scan, core lit at its mean intensity.
+    // Resizing a canvas clears it, so the frame is drawn again after every resize and once the fonts have loaded.
+    var still = function () { resize(); drawScene({ R: qToMat3(tumbleQ(0.5, 0.42, 0.0)), bobX: 0, bobY: 0, scan: -1.0, coreI: CFG.coreIntensity }); };
+    still();
+    window.addEventListener('resize', still);
+    window.addEventListener('orientationchange', still);
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(still); }
     cvs.style.opacity = '1';
   } else {
     lastTs = -1; raf = requestAnimationFrame(frame); assemble();
   }
+
+  // the GPU can drop the context at any time (driver reset, too many contexts) — show the still image instead of a blank
+  cvs.addEventListener('webglcontextlost', function () { cancelAnimationFrame(raf); document.documentElement.classList.add('no-logo-gl'); });
 
   // pause rendering when the tab is hidden OR the mark scrolls off-screen
   function syncVis() { vis = onScreen && tabVisible; }

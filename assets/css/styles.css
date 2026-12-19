@@ -106,7 +106,7 @@
   .portrait .pic img{width:100%; height:100%; object-fit:cover; display:block}
   /* the GRC·LABS containment mark (WebGL) — embedded inline with the wordmark, proportional to it */
   h1 .logo-mark{flex:0 0 auto; width:1.2em; height:1.2em; margin-inline-start:.12em; opacity:0; transition:opacity .55s ease}
-  h1 .logo-fallback{display:none; flex:0 0 auto; color:var(--green,#63B22E); margin-inline-start:.1em}
+  h1 .logo-fallback{display:none; flex:0 0 auto; width:1.2em; height:1.2em; margin-inline-start:.12em}
   html.no-logo-gl h1 .logo-mark{display:none}
   html.no-logo-gl h1 .logo-fallback{display:inline}
   /* the person behind the practice — moved into contact, in its original framing */
@@ -343,11 +343,14 @@
   body.card-only .hero .eyebrow{font-size:clamp(11px,1.7vw,14px); letter-spacing:.26em}
 
   body.card-only .hero h1{display:block; text-align:center; line-height:.95; font-size:clamp(42px,10vw,100px)}
-  body.card-only .hero h1 .logo-mark{display:block; width:clamp(225px,48vw,405px); height:clamp(225px,48vw,405px);
+  body.card-only .hero h1 .logo-mark, body.card-only .hero h1 .logo-fallback{width:clamp(225px,48vw,405px); height:clamp(225px,48vw,405px);
     /* the mark floats inside the canvas with transparent air around it; negative margins crop that air so the larger mark
        doesn't open up dead space above the wordmark / below the sub (still clears the bob) */
     margin:clamp(-52px,-6vw,-26px) auto clamp(-64px,-7.4vw,-38px)}
-  body.card-only .hero h1 .logo-fallback{display:none}
+  body.card-only .hero h1 .logo-mark{display:block}
+  /* no WebGL (or its context was lost): the still image takes the canvas's place */
+  html.no-logo-gl body.card-only .hero h1 .logo-mark{display:none}
+  html.no-logo-gl body.card-only .hero h1 .logo-fallback{display:block}
 
   body.card-only .hero .sub{margin:0 auto; text-align:center; max-width:560px}
   body.card-only .hero .meta{flex-direction:column; align-items:flex-start; width:fit-content; max-width:100%; margin:0 auto; gap:10px}
