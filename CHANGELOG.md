@@ -8,6 +8,11 @@ All notable changes to grc-labs.com. Newest first.
 > HTML from loading against stale cached CSS/JS. See BRIEF.md and the
 > grc-changelog skill.
 
+## v1.81 — 2026-12-22
+
+### Added
+- Links to the privacy policy and the accessibility statement at the bottom of every page (they live on live.grc-labs.com).
+
 ## v1.80 — 2026-12-19
 
 ### Fixed
